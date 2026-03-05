@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head><title>Gerar Som do Chicote</title></head>
+<body style="font-family: sans-serif; padding: 2rem; background: #1a1a2e; color: #eee;">
+  <h2>Gerador de Som do Chicote</h2>
+  <p>Clique no botão para gerar e baixar o arquivo de som.</p>
+  <button id="btn" style="padding: 1rem 2rem; font-size: 1.2rem; cursor: pointer;">
+    Gerar whip-sound.mp3
+  </button>
+  <script>
+    document.getElementById('btn').addEventListener('click', () => {
+      const ctx = new AudioContext({ sampleRate: 44100 })
+      const duration = 0.8
+      const sampleRate = ctx.sampleRate
+      const length = sampleRate * duration
+      const buffer = ctx.createBuffer(1, length, sampleRate)
+      const data = buffer.getChannelData(0)
+
+      // Gerar som de chicote: ruído branco com envelope rápido + sweep de frequência
+      for (let i = 0; i < length; i++) {
+        const t = i / sampleRate
+        const envelope = Math.exp(-t * 12) * (t < 0.05 ? t / 0.05 : 1)
+        const crack = Math.sin(2 * Math.PI * (2000 + 3000 * Math.exp(-t * 20)) * t)
+        const noise = (Math.random() * 2 - 1) * Math.exp(-t * 15)
+        data[i] = (crack * 0.6 + noise * 0.4) * envelope
+      }
+
+      // Converter para WAV e baixar
+      const wavBuffer = audioBufferToWav(buffer)
+      const blob = new Blob([wavBuffer], { type: 'audio/wav' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'whip-sound.mp3'
+      a.click()
+      URL.revokeObjectURL(url)
+    })
+
+    function audioBufferToWav(buffer) {
+      const numChannels = 1
+      const sampleRate = buffer.sampleRate
+      const format = 1 // PCM
+      const bitDepth = 16
+      const data = buffer.getChannelData(0)
+      const dataLength = data.length * (bitDepth / 8)
+      const headerLength = 44
+      const totalLength = headerLength + dataLength
+      const arrayBuffer = new ArrayBuffer(totalLength)
+      const view = new DataView(arrayBuffer)
+
+      function writeString(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i))
+      }
+
+      writeString(0, 'RIFF')
+      view.setUint32(4, totalLength - 8, true)
+      writeString(8, 'WAVE')
+      writeString(12, 'fmt ')
+      view.setUint32(16, 16, true)
+      view.setUint16(20, format, true)
+      view.setUint16(22, numChannels, true)
+      view.setUint32(24, sampleRate, true)
+      view.setUint32(28, sampleRate * numChannels * (bitDepth / 8), true)
+      view.setUint16(32, numChannels * (bitDepth / 8), true)
+      view.setUint16(34, bitDepth, true)
+      writeString(36, 'data')
+      view.setUint32(40, dataLength, true)
+
+      let offset = 44
+      for (let i = 0; i < data.length; i++) {
+        const sample = Math.max(-1, Math.min(1, data[i]))
+        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true)
+        offset += 2
+      }
+
+      return arrayBuffer
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+.po-alert-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.po-alert-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem 4rem;
+  background: linear-gradient(135deg, #16213e, #1a1a2e);
+  border: 2px solid #e94560;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
+  animation: popIn 0.4s ease-out;
+}
+
+/* === OLHO === */
+.po-eye {
+  width: 120px;
+  height: 60px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50% / 100%;
+  border-bottom-left-radius: 50% 100%;
+  border-bottom-right-radius: 50% 100%;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+}
+
+.po-eye-ball {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1a1a2e;
+  animation: eyeLook 2s ease-in-out infinite;
+}
+
+.po-eye-iris {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #c0392b, #7b241c);
+}
+
+.po-eye-pupil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: inset 2px 2px 4px rgba(255,255,255,0.2);
+}
+
+/* Pálpebra que pisca */
+.po-eye-lid {
+  position: absolute;
+  top: -100%;
+  left: -5%;
+  width: 110%;
+  height: 100%;
+  background: #1a1a2e;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  animation: blink 3s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 42%, 50%, 100% { top: -100%; }
+  45%, 47% { top: 0; }
+}
+
+@keyframes eyeLook {
+  0%, 100% { transform: translate(-50%, -50%); }
+  25% { transform: translate(-35%, -50%); }
+  50% { transform: translate(-50%, -50%); }
+  75% { transform: translate(-65%, -50%); }
+}
+
+.po-alert-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #e94560;
+  text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+  letter-spacing: 2px;
+  animation: textPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}

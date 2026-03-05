@@ -1,0 +1,186 @@
+.whip-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  position: relative;
+  user-select: none;
+}
+
+.whip-scene {
+  position: relative;
+  width: 580px;
+  height: 220px;
+}
+
+/* === CABO DO CHICOTE (horizontal) === */
+.whip-handle {
+  width: 90px;
+  height: 22px;
+  background: linear-gradient(
+    to right,
+    #3E1F0D 0%,
+    #5C3317 20%,
+    #8B4513 40%,
+    #5C3317 60%,
+    #3E1F0D 80%,
+    #5C3317 100%
+  );
+  border-radius: 8px 5px 5px 8px;
+  z-index: 3;
+  position: absolute;
+  left: 0;
+  top: 99px;
+  box-shadow:
+    2px 2px 6px rgba(0,0,0,0.6),
+    inset 0 1px 2px rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 10px;
+}
+
+/* Tiras de couro no cabo (verticais) */
+.handle-grip {
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, #2C1507, #4A2508, #2C1507);
+  border-radius: 1px;
+}
+
+/* Pomo do cabo (lado esquerdo) */
+.handle-pommel {
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 28px;
+  background: linear-gradient(to right, #3E1F0D, #6B3410);
+  border-radius: 6px 0 0 6px;
+  box-shadow: -2px 0 4px rgba(0,0,0,0.5);
+}
+
+/* === CORPO SVG === */
+.whip-body {
+  position: absolute;
+  left: 86px;
+  top: 10px;
+  width: 440px;
+  height: 200px;
+  overflow: visible;
+}
+
+/* === PONTA (CRACKER) === */
+.whip-cracker {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 2;
+  position: absolute;
+  right: 20px;
+  transition: top 0.05s linear;
+}
+
+.cracker-strand {
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(to right, #8B4513, #A0522D, transparent);
+  border-radius: 1px;
+  transform-origin: left;
+  transform: rotate(-5deg);
+}
+
+.cracker-strand.short {
+  width: 20px;
+  transform: rotate(5deg);
+  opacity: 0.7;
+}
+
+/* === FAISCAS === */
+.whip-spark-container {
+  position: absolute;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #FF6347, 0 0 12px #FF4500;
+}
+
+.spark-1 { top: 30px; left: 30px; animation: sparkFly1 0.4s ease-out forwards; }
+.spark-2 { top: 30px; left: 30px; animation: sparkFly2 0.4s ease-out forwards; }
+.spark-3 { top: 30px; left: 30px; animation: sparkFly3 0.35s ease-out forwards; }
+.spark-4 { top: 30px; left: 30px; animation: sparkFly4 0.35s ease-out forwards; }
+
+.spark-flash {
+  position: absolute;
+  top: 15px; left: 15px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,215,0,0.9), rgba(255,99,71,0.5), transparent 70%);
+  animation: flashPop 0.3s ease-out forwards;
+}
+
+@keyframes sparkFly1 {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(25px,-20px) scale(0.3); opacity: 0; }
+}
+@keyframes sparkFly2 {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(20px,25px) scale(0.3); opacity: 0; }
+}
+@keyframes sparkFly3 {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(-15px,-25px) scale(0.2); opacity: 0; }
+}
+@keyframes sparkFly4 {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(30px,5px) scale(0.2); opacity: 0; }
+}
+
+@keyframes flashPop {
+  0% { transform: scale(0); opacity: 1; }
+  40% { transform: scale(1.5); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* === TEXTO CRACK === */
+.whip-text {
+  position: absolute;
+  top: 5%; right: 8%;
+  animation: crackText 1s ease-out forwards;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.whip-text span {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #FFD700;
+  text-shadow: 0 0 10px #FF6347, 0 0 20px #FF4500, 0 0 40px #FF0000, 2px 2px 0 #8B0000;
+  letter-spacing: 6px;
+  font-style: italic;
+}
+
+@keyframes crackText {
+  0% { transform: scale(0.3) rotate(-15deg); opacity: 0; }
+  20% { transform: scale(1.4) rotate(5deg); opacity: 1; }
+  40% { transform: scale(1) rotate(-2deg); opacity: 1; }
+  70% { transform: scale(1.05) rotate(0deg); opacity: 0.9; }
+  100% { transform: scale(1) rotate(0deg); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .whip-scene { width: 380px; height: 160px; transform: scale(0.7); }
+  .whip-text span { font-size: 2.5rem; }
+}
